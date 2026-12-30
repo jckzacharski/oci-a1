@@ -21,7 +21,8 @@ jobs:
           P: ${{ secrets.OCI_SSH_PUBKEY }}
         run: |
           mkdir -p ~/.oci
-          if printf '%s' "$K" | grep -q BEGIN; then printf '%s\n' "$K"; else printf '%s' "$K" | tr -d ' \n\r' | base64 -d; fi > ~/.oci/key.pem
+          if printf '%s' "$K" | grep -q BEGIN; then printf '%s\n' "$K"; else printf '%s' "$K" | tr -d ' \n\r' | base64 -d; fi > ~/.oci/key.pem           
+          head -1 ~/.oci/key.pem; wc -l ~/.oci/key.pem; openssl pkey -in ~/.oci/key.pem -noout && echo KLUCZ_OK
           printf '%s\n' "$P" > ~/.oci/ssh.pub
           printf '[DEFAULT]\nuser=%s\nfingerprint=%s\ntenancy=%s\nregion=eu-frankfurt-1\nkey_file=~/.oci/key.pem\n' "$U" "$F" "$T" > ~/.oci/config
           chmod 600 ~/.oci/key.pem ~/.oci/config
