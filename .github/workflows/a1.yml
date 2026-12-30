@@ -1,7 +1,7 @@
 name: oci-a1
 on:
   schedule:
-    - cron: '*/10 * * * *'
+    - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
 permissions:
   issues: write
@@ -44,4 +44,5 @@ jobs:
               exit 0
             fi
             echo "$AD: $(echo "$OUT" | grep -o '"message": "[^"]*' | head -1 | cut -c13-90)"
+          sleep 60
           done
