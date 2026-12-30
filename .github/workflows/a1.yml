@@ -33,7 +33,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           JEST=$(oci compute instance list -c "$C" --display-name cepik --query "length(data[?\"lifecycle-state\"!='TERMINATED'])" --raw-output)
-          if [ "$JEST" != "0" ]; then echo "Maszyna cepik juz istnieje - wylacz ten workflow."; exit 0; fi
+          if [ "${JEST:-0}" != "0" ]; then echo "Maszyna cepik juz istnieje - wylacz ten workflow."; exit 0; fi
           SUB=$(oci network subnet list -c "$C" --display-name cepik-sub --query 'data[0].id' --raw-output)
           IMG=$(oci compute image list -c "$C" --operating-system "Canonical Ubuntu" --operating-system-version "26.04" --shape VM.Standard.A1.Flex --sort-by TIMECREATED --sort-order DESC --query 'data[0].id' --raw-output)
           for AD in $(oci iam availability-domain list -c "$C" --query 'data[].name' | jq -r '.[]'); do
